@@ -1,0 +1,8 @@
+# Backup local das páginas originais (não vai para o GitHub nem para a Cloudflare)
+_backup-original/
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+*.log
+*.zip

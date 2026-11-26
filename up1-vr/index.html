@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lume Tráfego — Agência de Tráfego Direto</title>
+<meta name="description" content="Gestão de tráfego pago no Meta, Google e TikTok com foco em resposta direta: mais leads, mais vendas e custo por aquisição sob controle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --pink:#ff3d9a; --amber:#ffb300; --green:#36e0a0; --blue:#19b7ff; --violet:#7a5cff;
+    --chroma:conic-gradient(from 200deg,var(--pink),var(--amber),var(--green),var(--blue),var(--violet),var(--pink));
+    --glass:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.16));
+    --glass-blur:blur(24px) saturate(190%);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:'Inter',system-ui,sans-serif;color:var(--ink);
+    background-color:#fff;
+    background-image:
+      linear-gradient(rgba(0,0,0,.13) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,0,0,.13) 1px,transparent 1px);
+    background-size:72px 72px;background-position:-1px -1px;
+  }
+  a{text-decoration:none;color:inherit}
+
+  .hero{position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column}
+
+  /* Esferas cromáticas */
+  .orb{position:absolute;border-radius:50%;pointer-events:none}
+  .orb-1{right:-120px;top:90px;width:620px;height:620px;background:var(--chroma);filter:blur(6px);opacity:.9}
+  .orb-2{left:-160px;bottom:-200px;width:460px;height:460px;background:conic-gradient(from 40deg,var(--blue),var(--violet),var(--pink),var(--amber),var(--blue));filter:blur(30px);opacity:.55}
+  .orb-3{left:46%;top:-120px;width:300px;height:300px;background:conic-gradient(from 120deg,var(--amber),var(--pink),var(--violet),var(--green),var(--amber));filter:blur(40px);opacity:.45}
+
+  /* Vidro líquido */
+  .glass{
+    background:var(--glass);
+    backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:1px solid rgba(255,255,255,.85);
+    box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.1);
+  }
+
+  /* Header */
+  header{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:28px 48px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em}
+  .logo i{width:28px;height:28px;border-radius:50%;background:var(--chroma);border:1.5px solid var(--ink)}
+  nav{display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-radius:999px;box-shadow:inset 0 1px 0 #fff,0 10px 30px rgba(90,70,200,.15),0 0 0 1px rgba(0,0,0,.08)}
+  nav a{padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;transition:background .2s}
+  nav a:hover{background:rgba(255,255,255,.8)}
+  .btn-sm{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600}
+
+  /* Hero */
+  main{position:relative;z-index:2;flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:24px 48px 40px}
+  .copy{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .eyebrow i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--blue))}
+  h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(42px,6vw,80px);line-height:1;letter-spacing:-.035em}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--pink),#ff9a00 30%,var(--blue) 65%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .copy p{margin:0;max-width:520px;font-size:18px;line-height:1.55;color:#262626}
+  .actions{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:999px;font-size:16px;font-weight:600;transition:transform .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--ink);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 34px rgba(122,92,255,.35)}
+  .btn-glass{background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.3))}
+
+  /* Visual */
+  .visual{flex:1 1 460px;min-width:0;position:relative;min-height:520px}
+  .card{position:absolute;display:flex;flex-direction:column}
+  .card-main{left:4%;top:20px;width:min(380px,88%);padding:24px;border-radius:32px;gap:16px;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.06),0 30px 60px rgba(80,60,200,.25),0 0 0 1px rgba(0,0,0,.1)}
+  .card-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .card-head strong{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px}
+  .tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chips span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  svg{width:100%;height:auto;display:block}
+  .card-side{right:2%;bottom:30px;width:min(250px,60%);padding:18px 20px;border-radius:26px;gap:12px;box-shadow:inset 0 1px 0 #fff,0 24px 50px rgba(255,61,154,.25),0 0 0 1px rgba(0,0,0,.1)}
+  .card-side strong{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px}
+  .card-side small{font-size:13px;color:#262626}
+  .swatches{display:flex;gap:10px}
+  .swatches i{flex:1;height:54px;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 0 1px rgba(0,0,0,.12)}
+  .swatches i:nth-child(1){background:linear-gradient(135deg,var(--pink),var(--amber))}
+  .swatches i:nth-child(2){background:linear-gradient(135deg,var(--green),var(--blue))}
+  .swatches i:nth-child(3){background:linear-gradient(135deg,var(--blue),var(--violet))}
+
+  @media (max-width:760px){
+    header,main{padding-left:20px;padding-right:20px}
+    .orb-1{width:380px;height:380px;right:-140px}
+    .visual{min-height:480px}
+  }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <header>
+    <a href="#" class="logo"><i aria-hidden="true"></i>Lume Tráfego</a>
+    <nav class="glass" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#metodo">Método</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a href="#contato" class="btn-sm">Falar com a gente</a>
+  </header>
+
+  <main>
+    <section class="copy">
+      <span class="eyebrow glass"><i aria-hidden="true"></i>Agência de tráfego direto</span>
+      <h1>Anúncios que transformam <em>cliques</em> em clientes.</h1>
+      <p>Gestão de tráfego pago no Meta, Google e TikTok com foco em resposta direta: mais leads, mais vendas e custo por aquisição sob controle.</p>
+      <div class="actions" id="contato">
+        <a href="#contato" class="btn btn-primary">Quero meu diagnóstico gratuito</a>
+        <a href="#metodo" class="btn btn-glass glass">Ver como funciona</a>
+      </div>
+    </section>
+
+    <section class="visual" aria-label="Ilustração de campanha">
+      <div class="card card-main glass">
+        <div class="card-head">
+          <strong>Captação de leads</strong>
+          <span class="tag">Exemplo ilustrativo</span>
+        </div>
+        <svg role="img" aria-label="Gráfico ilustrativo de crescimento" viewBox="0 0 320 140">
+          <defs>
+            <linearGradient id="ln" x1="0" x2="1">
+              <stop offset="0" stop-color="#ff3d9a"/><stop offset=".5" stop-color="#ffb300"/><stop offset="1" stop-color="#19b7ff"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#0a0a0a" stroke-opacity=".18">
+            <line x1="0" y1="35" x2="320" y2="35"/><line x1="0" y1="70" x2="320" y2="70"/><line x1="0" y1="105" x2="320" y2="105"/>
+          </g>
+          <path d="M0 120 C40 112 60 96 95 100 C130 104 150 70 185 66 C225 62 245 36 285 22 L320 12" fill="none" stroke="url(#ln)" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="320" cy="12" r="6" fill="#0a0a0a"/>
+        </svg>
+        <div class="chips"><span>Meta Ads</span><span>Google Ads</span><span>TikTok Ads</span></div>
+      </div>
+
+      <div class="card card-side glass">
+        <strong>Criativos em teste</strong>
+        <div class="swatches" aria-hidden="true"><i></i><i></i><i></i></div>
+        <small>Otimização contínua até achar o que vende.</small>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
